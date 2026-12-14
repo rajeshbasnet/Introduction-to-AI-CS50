@@ -37,7 +37,7 @@ class Maze:
 
         candidates = []
         for action, (r, c) in action_candidates:
-            if (r >= 0 and r < self.height) and (c >= 0 and c < self.width):
+            if (0 <= r < self.height) and (0 <= c < self.width):
                 candidates.append((action, (r, c)))
         return candidates
 
