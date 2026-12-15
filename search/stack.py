@@ -9,10 +9,10 @@ class Stack:
     def add(self, node):
         self.frontier.append(node)
 
-    def remove(self):
+    def remove(self) -> Node:
         if self.empty():
             raise Exception("Empty Stack")
-        self.frontier = self.frontier[:-1]
+        return self.frontier.pop()
 
     def empty(self):
         return len(self.frontier) == 0
