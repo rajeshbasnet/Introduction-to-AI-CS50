@@ -111,5 +111,6 @@ if __name__ == "__main__":
     # print(maze.height, maze.width)
     maze.solve()
     maze.display()
+    print(f"Total explored steps: {len(maze.explored)} \n{maze.explored}")
     maze.grid_to_txt(str(output_text), start=(1, 1), goal=(13, 13))
     # print(f"\nExplored states: {maze.explored}")
