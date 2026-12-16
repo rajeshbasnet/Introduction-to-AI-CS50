@@ -1,22 +1,32 @@
+from node import Node
+
+
 class PriorityQueueFrontier:
     def __init__(self):
-        self.frontier: list[tuple[int, tuple[int, int]]] = []
+        self.frontier: list[tuple[int, Node]] = []
 
-    def add(self, priority, state):
-        self.frontier.append((priority, state))
+    def add(self, priority: int, node: Node):
+        self.frontier.append((priority, node))
 
-    def remove(self) -> tuple[int, int]:
+    def remove(self) -> Node:
         if self.empty():
             raise Exception("Frontier empty")
 
         _priority = self.frontier[0][0]
         _index = 0
-        for index, (priority, state) in enumerate(self.frontier, start=0):
-            if priority < _priority:
+        for index, (priority, node) in enumerate(self.frontier, start=0):
+            """
+            If we have two node with same priority.Let's say B has two neighbors
+            C = (2, (x1, y1)) and D = (2, (x2, y2)). When we remove node B from priority queue
+            We find neighbors of B which is C and D we add them to priority queue with their priority
+            we go to C first and see that's best priority and check if there is other node too.
+            We see D and that's the best priority so we use D. (priority <= _priority) does this
+            """
+            if priority <= _priority:
                 _priority = priority
                 _index = index
-        (priority, state) = self.frontier.pop(index)
-        return state
+        (priority, node) = self.frontier.pop(_index)
+        return node
 
     def empty(self):
         return len(self.frontier) == 0
