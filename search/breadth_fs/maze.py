@@ -82,7 +82,7 @@ class Maze:
 
 
 if __name__ == "__main__":
-    path = Path(__file__).resolve().parent / "maze.txt"
+    path = Path(__file__).resolve().parent / "greedy_win_maze.txt"
     maze = Maze(path)
     maze.solve_maze(maze)
     print(f"Total explored steps: {len(maze.explored)} \n{maze.explored}")

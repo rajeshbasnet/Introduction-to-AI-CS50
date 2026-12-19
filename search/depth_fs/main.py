@@ -105,7 +105,7 @@ class Maze:
 
 if __name__ == "__main__":
     parent = Path(__file__).resolve().parent
-    maze_txt = parent / "maze.txt"
+    maze_txt = parent / "greedy_win_maze.txt"
     output_text = parent / "explored.txt"
     maze = Maze(maze_txt)
     # print(maze.height, maze.width)
