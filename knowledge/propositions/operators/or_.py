@@ -1,5 +1,5 @@
-from knowledge.propositions.symbol import Symbol
-from knowledge.propositions.sentence import Sentence
+from .symbol import Symbol
+from .sentence import Sentence
 
 
 class Or(Sentence):
@@ -22,8 +22,3 @@ class Or(Sentence):
         return ("(" + " v "
                 .join(operand.formula() for operand in self.operands)
                 + ")")
-
-
-if __name__ == "__main__":
-    _and = Or(Symbol("P"), Symbol("Q"))
-    print(_and.evaluate({"P": False, "Q": False}))

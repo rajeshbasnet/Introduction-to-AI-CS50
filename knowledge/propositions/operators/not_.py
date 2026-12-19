@@ -1,5 +1,5 @@
-from knowledge.propositions.symbol import Symbol
-from knowledge.propositions.sentence import Sentence
+from .symbol import Symbol
+from .sentence import Sentence
 
 
 class Not(Sentence):
