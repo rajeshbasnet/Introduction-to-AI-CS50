@@ -22,3 +22,5 @@ class Or(Sentence):
         return ("(" + " v "
                 .join(operand.formula() for operand in self.operands)
                 + ")")
+
+

@@ -18,6 +18,6 @@ class And(Sentence):
                       for operand in self.operands)) + ")"
 
 
-# if __name__ == "__main__":
-#     _and = And(Symbol("P"), Symbol("Q"))
-#     # print(_and.evaluate({"P": True, "Q": True}))
+if __name__ == "__main__":
+    _and = And(Symbol("P"), Symbol("Q"))
+    # print(_and.evaluate({"P": True, "Q": True}))
