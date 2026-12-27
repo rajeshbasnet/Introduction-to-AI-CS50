@@ -1,4 +1,7 @@
 class BankAccount:
+    bank_name = "Nepal Bank"  # class attribute
+
+    # instance attributes
     __account_number: str
     __owner: str
     __balance: float
@@ -7,6 +10,7 @@ class BankAccount:
         self.__account_number = account_number
         self.__owner = owner
         self.__balance = 0.0
+
 
     def deposit(self, amount) -> bool:
         self.__balance += amount
