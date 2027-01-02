@@ -49,54 +49,78 @@ class Space:
         for r in range(self.height):
             print(self.cells[r])
 
-        for hospital in self.hospitals:
-            for house in self.houses:
-                distance_from_hospital = Space.__calculate_distance(hospital, house)
-                possible_neighbors = self.__neighbors(hospital)
-                possible_minima = Space.__possible_local_minima(distance_from_hospital, possible_neighbors, house)
+        print("\n\n")
 
-                if isinstance(possible_minima, tuple):
-                    self.__update_cells(hospital, ' ')
-                    self.__update_cells(possible_minima, '🏥')
-                else:
-                    print(f"Cannot find possible candidates for hospital: {hospital}")
+        for hospital in self.hospitals.copy():
+            cost_from_current_location = self._cost(hospital)
+            print(f"Current cost from hospital: {hospital} is {cost_from_current_location}")
+
+            cost, local_minimum = self._find_local_minimum(hospital)
+
+            if not (hospital == local_minimum) and local_minimum:
+                print(f"Cost from local minimum for hospital: {hospital} is {local_minimum} at cost: {cost}")
+                self.hospitals.remove(hospital)
+                self.hospitals.add(local_minimum)
+
+                self._update_cells(hospital, ' ')
+                self._update_cells(local_minimum, '🏥')
+            else:
+                print(f"Cannot find possible candidates for hospital: {hospital}")
 
         for r in range(self.height):
             print(self.cells[r])
 
-    def __update_cells(self, state: tuple[int, int], value: str):
+    def _find_local_minimum(self, state: tuple[int, int]) -> tuple[int, tuple[int, int]]:
+        cost_from_current_location = self._cost(state)
+        possible_neighbors = self._neighbors(state)
+        possible_minima = self._possible__neighbors(cost_from_current_location, possible_neighbors)
+
+        if possible_minima:
+            return self._find_local_minimum(possible_minima)
+
+        return cost_from_current_location, state
+
+    def _cost(self, hospital):
+        distance = 0
+        for house in self.houses:
+            distance = distance + Space._calculate_distance(hospital, house)
+
+        return distance
+
+    def _update_cells(self, state: tuple[int, int], value: str):
         r, c = state
         self.cells[r][c] = value
 
-    @staticmethod
-    def __possible_local_minima(target, neighbors, dest) -> tuple[int, int] | None:
-        possible_ = []
+    def _possible__neighbors(self, current_cost_: int, neighbors: list[tuple[int, int]]) -> tuple[int, int] | None:
+        min_cost = current_cost_
+        best_candidate = None
         for neighbor in neighbors:
-            distance = Space.__calculate_distance(neighbor, dest)
-            if distance < target:
-                possible_.append(neighbor)
-        return possible_[0] if len(possible_) > 0 else None
+            cost_from_neighbor = self._cost(neighbor)
+            if cost_from_neighbor < min_cost:
+                min_cost = cost_from_neighbor
+                best_candidate = neighbor
+        return best_candidate
 
     @staticmethod
-    def __calculate_distance(source, dest) -> int:
+    def _calculate_distance(source, dest) -> int:
         (x1, y1) = source
         (x2, y2) = dest
-        distance = abs(x1 - x2) + abs(y1 - y1)
+        distance = abs(x1 - x2) + abs(y2 - y1)
         return distance
 
-    def __neighbors(self, state: tuple[int, int]) -> list[tuple[int, int]]:
+    def _neighbors(self, state: tuple[int, int]) -> list[tuple[int, int]]:
         (r, c) = state
         candidates = [
-            ("up", (r + 1, c)),
-            ("down", (r - 1, c)),
+            ("up", (r - 1, c)),
+            ("down", (r + 1, c)),
             ("left", (r, c - 1)),
             ("right", (r, c + 1))
         ]
 
         filtered_candidates: list[tuple[int, int]] = []
         for position, (row, col) in candidates:
-            if (not (row >= self.height and col >= self.width) and
-                    (row, col) not in self.houses or
+            if ((0 <= row < self.height and 0 <= col < self.width) and
+                    (row, col) not in self.houses and
                     (row, col) not in self.hospitals):
                 filtered_candidates.append((row, col))
 

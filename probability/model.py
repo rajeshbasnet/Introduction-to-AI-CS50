@@ -57,6 +57,8 @@ model.add_edge(rain, train)
 model.add_edge(maintenance, train)
 model.add_edge(train, appointment)
 
+### This is not needed for model to generate probability
+### These are just possible combinations
 X = numpy.array(list(product(
     range(3),
     range(2),
